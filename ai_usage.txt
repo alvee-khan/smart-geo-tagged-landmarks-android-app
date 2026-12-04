@@ -1,0 +1,53 @@
+================================================================================
+AI USAGE SPECIFICATION & JUSTIFICATION
+Course: CSE 489 - Mobile Application Development (Lab Exam - v5)
+Project: Smart Geo-Tagged Landmarks
+================================================================================
+
+1. OVERVIEW OF AI ASSISTANCE
+--------------------------------------------------------------------------------
+During the development of the Smart Geo-Tagged Landmarks Android application,
+an AI coding assistant (Google Gemini) was used as a collaborative development
+and debugging aid. All architectural decisions, API integrations, local
+database schemas, UI workflows, and final verification on a physical Android
+device were reviewed, adapted, tested, and committed iteratively by the student.
+
+
+2. SPECIFIC AREAS WHERE AI WAS USED
+--------------------------------------------------------------------------------
+1. Architecture & Boilerplate Scaffolding:
+   - Designing the four-package structure (`network`, `data`, `worker`, `ui`)
+     using a Repository and Single-Source-of-Truth pattern.
+   - Generating initial Retrofit interface signatures, Gson data models, and
+     XML layout templates for the four-tab Bottom Navigation interface
+     (`Map`, `Landmarks`, `Activity`, `Add/View`).
+
+2. Asynchronous Background Queueing (WorkManager):
+   - Structuring `VisitPollWorker` (`CoroutineWorker`) with
+     `NetworkType.CONNECTED` constraints and exponential backoff to both poll
+     `get_job_status` asynchronously and drain offline queued visits stored in
+     SQLite.
+
+3. OpenStreetMap (`osmdroid`) & Dynamic Pin Rendering:
+   - Configuring `osmdroid` MapView centered on Bangladesh and implementing a
+     custom Canvas bitmap generator to color-code landmark markers dynamically
+     (Red, Orange, Green) based on relative server scores.
+
+4. Troubleshooting & Debugging:
+   - Diagnosing HTTP 403 Nginx firewall rejections during `create_landmark`
+     multipart uploads by compressing/downscaling picked images to standard
+     JPEG format and constructing RFC 7578 `MultipartBody` form-data payloads.
+   - Refining SQLite schema migration (version 1 to version 2) to store a
+     local `deleted_landmarks` history table for easier restoration.
+
+
+3. STUDENT OWNERSHIP & VERIFICATION
+--------------------------------------------------------------------------------
+- Every generated code snippet was inspected, integrated into Android Studio,
+  and verified against the live faculty API .
+- End-to-end testing was conducted manually on an Android device across online
+  and offline (Airplane Mode) states, including GPS location retrieval,
+  asynchronous visit polling, multipart image uploads, soft deletion, and
+  restoration.
+- All documentation (`README.txt`, `Ai_usage.txt`) and demonstration assets
+  reflect the actual tested behavior of the submitted codebase.
